@@ -21,6 +21,8 @@ celery_app.conf.update(
     accept_content=["json"],
     timezone="Asia/Seoul",
     task_acks_late=True,
+    # 긴 색인 작업을 한 프로세스가 미리 쌓아 두지 않고 쉬는 프로세스가 바로 가져가게 한다.
+    worker_prefetch_multiplier=1,
     task_reject_on_worker_lost=True,
     task_time_limit=settings.celery_task_time_limit_seconds,
     task_always_eager=settings.celery_task_always_eager,
