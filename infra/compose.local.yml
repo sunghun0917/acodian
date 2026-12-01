@@ -43,7 +43,7 @@ services:
   ai_index_worker:
     <<: *local-ai
     ports: []
-    command: ["celery", "-A", "app.task.celery_app", "worker", "--loglevel=INFO", "--concurrency=1", "--hostname=index@%h", "--queues=worklog_index"]
+    command: ["celery", "-A", "app.task.celery_app", "worker", "--loglevel=INFO", "--concurrency=${AI_INDEX_WORKER_CONCURRENCY:-2}", "--hostname=index@%h", "--queues=worklog_index"]
 
   postgres:
     image: pgvector/pgvector:pg17

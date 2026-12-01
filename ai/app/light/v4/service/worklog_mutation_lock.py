@@ -12,7 +12,7 @@ _locks: WeakKeyDictionary[asyncio.AbstractEventLoop, WeakValueDictionary[str, as
 @asynccontextmanager
 async def worklog_mutation_locks(keys: Iterable[str]) -> AsyncIterator[None]:
     """정렬된 키의 잠금을 공유하고 대기/실행이 끝난 키는 자동 회수한다."""
-    # shortcut: 단일 프로세스/이벤트 루프 전용, worker를 늘릴 때 분산 잠금으로 교체한다.
+    # 같은 프로세스 안의 겹침만 막는다. 프로세스 사이의 팀 쓰기 직렬화는 Redis 팀 쓰기 락(TeamCopyLocks)이 맡는다.
     locks = _locks.setdefault(asyncio.get_running_loop(), WeakValueDictionary())
     async with AsyncExitStack() as stack:
         for key in sorted(set(keys)):
