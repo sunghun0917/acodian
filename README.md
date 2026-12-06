@@ -4,6 +4,7 @@
 ![인원](https://img.shields.io/badge/인원-6명-4A90E2)
 ![담당](https://img.shields.io/badge/담당-Backend,_RAG_AI-F5A623)
 
+
 ![ACODIAN AI 기반 업무 관리 시스템 소개 화면](docs/images/acodian-overview.png)
 
 ## 📌 프로젝트 소개
